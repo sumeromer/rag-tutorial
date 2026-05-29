@@ -1,0 +1,11 @@
+name: rag-tutorial
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # All Python dependencies are declared in pyproject.toml (single source
+      # of truth). This installs the project and its deps in editable mode.
+      - -e .[dev]

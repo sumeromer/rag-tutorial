@@ -1,0 +1,627 @@
+/* =========================================================
+   Slide template — Daiichi Sankyo accent (#00ACEA)
+   Inspired by the Aletheia deck; restyled for corporate use
+   ========================================================= */
+
+:root {
+  --accent: #00ACEA;
+  --accent-deep: #0089bd;
+  --accent-soft: #e6f6fd;
+  --ink: #1c1c1c;
+  --ink-soft: #4a4a4a;
+  --muted: #8a8a8a;
+  --paper: #ffffff;
+  --paper-warm: #fafaf7;
+  --line: #e2e2dc;
+  --warn: #b45309;
+  --warn-soft: #fef6e7;
+}
+
+/* ---------- Base typography ---------- */
+
+.reveal {
+  font-family: "Nunito", system-ui, -apple-system, sans-serif;
+  font-size: 22px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  text-transform: none;
+  margin-top: 0;
+}
+
+.reveal h1 { font-size: 2.1em; line-height: 1.15; }
+.reveal h2 { font-size: 1.55em; line-height: 1.2; margin-bottom: 0.6em; border-bottom: 2px solid var(--accent-deep); padding-bottom: 0.2em; color: var(--accent-deep); }
+.reveal h3 { font-size: 1.05em; color: var(--ink); font-weight: 700; margin-bottom: 0.4em; }
+
+.reveal p,
+.reveal li {
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.reveal strong { color: var(--ink); font-weight: 700; }
+.reveal em { color: var(--ink-soft); }
+
+.reveal a { color: var(--accent-deep); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+.reveal a:hover { border-bottom-color: var(--accent); }
+
+/* ---------- Title slide ---------- */
+
+.reveal .title-slide {
+  text-align: left;
+}
+
+.reveal .title-slide h1.title {
+  font-size: 2.6em;
+  color: var(--accent);
+  margin-bottom: 0.3em;
+  line-height: 2.1;
+  text-align: left;
+}
+
+.reveal .title-slide .subtitle {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.05em;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.reveal .title-slide .org-name {
+  display: inline-block;
+  font-family: "Nunito", sans-serif;
+  font-style: normal;
+  font-size: 0.92em;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.reveal .title-slide .author-name {
+  display: inline-block;
+  font-family: "Nunito", sans-serif;
+  font-style: normal;
+  font-size: 0.92em;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.reveal .title-slide .talk-date {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-style: normal;
+  font-size: 0.78em;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.reveal .accent-small {
+  display: inline-block;
+  margin-top: 0.6em;
+  font-family: "Nunito", sans-serif;
+  font-style: normal;
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ---------- Lists ---------- */
+
+.reveal ul,
+.reveal ol {
+  margin-left: 1.2em;
+}
+
+.reveal ul li::marker {
+  color: var(--accent);
+}
+
+.reveal li + li { margin-top: 0.3em; }
+
+/* ---------- Two-column layout ---------- */
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2em;
+  align-items: start;
+}
+
+.col-left, .col-right { min-width: 0; }
+
+/* Bold-as-heading inside columns (avoids reveal.js section nesting from H3) */
+.col-left > p:first-child > strong:only-child,
+.col-right > p:first-child > strong:only-child,
+.col-heading {
+  display: block;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--ink);
+  margin-bottom: 0.4em;
+}
+
+/* ---------- Figures ---------- */
+
+.figure,
+.reveal .figure img,
+.reveal img.figure {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper-warm);
+}
+
+.caption {
+  font-size: 0.78em;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  margin-top: 0.5em;
+}
+
+/* ---------- Highlight boxes ---------- */
+
+.box-accent,
+.box-neutral,
+.box-warn {
+  border-radius: 8px;
+  padding: 0.9em 1.1em;
+  margin: 0.6em 0;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.box-accent {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  color: var(--ink);
+}
+
+.box-neutral {
+  background: var(--paper-warm);
+  border-left: 4px solid var(--muted);
+  color: var(--ink);
+}
+
+.box-warn {
+  background: var(--warn-soft);
+  border-left: 4px solid var(--warn);
+  color: var(--ink);
+}
+
+.box-accent strong,
+.box-neutral strong,
+.box-warn strong {
+  color: var(--accent-deep);
+}
+
+.box-warn strong { color: var(--warn); }
+.box-neutral strong { color: var(--ink); }
+
+/* ---------- Tables ---------- */
+
+.fm-table table {
+  table-layout: fixed;
+}
+
+.fm-table th:nth-child(2),
+.fm-table td:nth-child(2) {
+  width: 2em;
+  white-space: nowrap;
+}
+
+.reveal table {
+  font-size: 0.85em;
+  border-collapse: collapse;
+  margin: 0.5em 0;
+  width: 100%;
+}
+
+.reveal table th {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  text-align: left;
+  padding: 0.55em 0.7em;
+  border-bottom: 2px solid var(--accent);
+  font-weight: 700;
+}
+
+.reveal table td {
+  padding: 0.5em 0.7em;
+  border-bottom: 1px solid var(--line);
+}
+
+.reveal table tr:last-child td { border-bottom: none; }
+
+/* ---------- Pipeline ---------- */
+
+.pipeline {
+  margin: 0.5em 0;
+  text-align: center;
+}
+
+.pipeline-line {
+  margin: 0.35em 0;
+  color: var(--ink-soft);
+  font-size: 0.9em;
+}
+
+.pipeline-line.row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4em;
+  flex-wrap: wrap;
+}
+
+.stage {
+  display: inline-block;
+  padding: 0.4em 0.85em;
+  background: var(--paper-warm);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82em;
+  color: var(--ink);
+}
+
+.stage.heavy {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.arrow {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+/* ---------- Aside / footnotes ---------- */
+
+.reveal .aside,
+.reveal aside {
+  font-size: 0.75em;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 0.8em;
+  border-top: 1px solid var(--line);
+  padding-top: 0.5em;
+}
+
+/* ---------- Code ---------- */
+
+.reveal code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85em;
+  background: var(--paper-warm);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  color: var(--accent-deep);
+}
+
+.reveal pre {
+  background: var(--paper-warm);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.8em;
+  font-size: 0.75em;
+}
+
+/* ---------- Math (MathJax) ---------- */
+
+.reveal mjx-container[jax="CHTML"] {
+  color: var(--ink);
+}
+
+.reveal mjx-container[display="true"] {
+  margin: 0.5em 0 !important;
+}
+
+/* ---------- Blockquote ---------- */
+
+.reveal blockquote {
+  border-left: 4px solid var(--accent);
+  padding-left: 1em;
+  color: var(--ink-soft);
+  font-style: italic;
+  background: none;
+  box-shadow: none;
+  font-size: 0.95em;
+}
+
+/* ---------- Closing slide ---------- */
+
+.closing-slide {
+  text-align: left;
+  margin-top: 4vh;
+}
+
+.closing-slide h1,
+.closing-slide .closing-title {
+  display: block;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  font-style: italic; 
+  font-size: 2.2em;
+  color: var(--accent);
+  margin-bottom: 0.3em;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.closing-slide .accent-small {
+  color: var(--muted);
+  text-align: left;
+}
+
+.closing-slide p {
+  font-family: "Nunito", sans-serif;
+  font-style: normal;
+  color: var(--ink-soft);
+  margin-top: 0.8em;
+  text-align: left;
+  font-size: 0.9em;
+}
+
+
+/* ---------- Slide numbers ---------- */
+
+.reveal .slide-number {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7em;
+  color: var(--muted);
+  background: transparent;
+  right: 18px;
+  bottom: 14px;
+}
+
+/* ---------- Return button (optional) ---------- */
+
+.return-btn {
+  position: fixed;
+  top: 16px;
+  left: 18px;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.78em;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  z-index: 50;
+}
+
+.return-btn:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+
+/* ---------- Title slide overrides (must be at end) ---------- */
+
+#title-slide,
+.reveal section#title-slide,
+.reveal .slides section#title-slide {
+  text-align: left !important;
+}
+
+#title-slide h1.title,
+.reveal #title-slide h1.title {
+  color: var(--accent-deep);
+  text-align: left !important;
+  font-size: 1.5em !important;
+  line-height: 1.25 !important;
+  max-width: 90%;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+#title-slide .subtitle,
+.reveal #title-slide p.subtitle {
+  text-align: left !important;
+  margin-left: 0 !important;
+}
+
+/* Wide figure that fills the slide width and sizes by height */
+.figure-wide {
+  margin: 0.6em auto 0;
+  text-align: center;
+}
+
+.figure-wide img.figure,
+.figure-wide .figure {
+  max-width: 100%;
+  max-height: 310px;   /* increase to 380px if you want it bigger */
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border: none;        /* remove the border so it doesn't look boxed-in */
+  background: transparent;
+}
+
+.figure-wide .caption {
+  text-align: center;
+  margin-top: 0.4em;
+}
+
+
+/* ---------- Tag row ---------- */
+
+.tag-label {
+  display: block;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 0.5em;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6em;
+  row-gap: 1.4em;        /* controls vertical space between lines */
+  margin-top: 0.6em;
+  justify-content: space-between;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.1em 0.4em;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-size: 0.78em;
+  font-family: "Nunito", sans-serif;
+  color: var(--accent-deep);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* Wider left column for WSI display */
+.two-col.wsi-layout {
+  grid-template-columns: 1.7fr 1fr;
+  gap: 1.5em;
+}
+
+.accent-text { color: var(--accent-deep); font-weight: 600; }
+
+
+
+/* ---------- Architecture diagram ---------- */
+
+.arch-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.02em;
+  margin: 0.2em 0;
+}
+
+.arch-block {
+  padding: 0.35em 0.7em;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--paper-warm);
+  font-size: 0.75em;
+  line-height: 1.25;
+  text-align: center;
+  min-width: 160px;
+  font-family: "Nunito", sans-serif;
+}
+
+.arch-block strong { color: var(--accent-deep); }
+.arch-block em { color: var(--muted); font-style: italic; font-size: 0.9em; }
+
+.arch-input    { background: #ffffff; border-color: #ffffff; }
+.arch-encoder  { background: var(--accent-soft); border-color: var(--accent); border-width: 2px; }
+.arch-decoder  { background: var(--accent-soft); border-color: var(--accent); }
+.arch-output   { background: var(--accent-soft); border-color: var(--accent-deep); font-weight: 600; color: var(--accent-deep); }
+
+.arch-head {
+  background: #fafaf7;
+  font-size: 0.7em;
+  min-width: 75px;
+  padding: 0.3em 0.5em;
+}
+
+.arch-arrow {
+  color: var(--accent);
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 0.9;
+  margin: -0.4em 0;
+}
+
+.arch-block-row {
+  display: flex;
+  flex-direction: row;
+  gap: 0.3em;
+  justify-content: center;
+}
+
+.arch-encoder {
+  background: #fff4d6;
+  border-color: #d4a017;
+  border-width: 2px;
+}
+
+.frozen-text { color: #6b7280 !important; }
+.lora-text   { color: #d4a017 !important; }
+
+
+
+.results-table table {
+  font-size: 0.66em;
+  width: auto;
+  margin: 0 auto;
+}
+
+.results-table table th,
+.results-table table td {
+  padding: 0.2em 0.3em;
+  white-space: nowrap;
+}
+
+.results-table table tbody tr:last-child {
+  background: #fff4d6;
+}
+
+.results-table table tbody tr:last-child td {
+  border-bottom: 2px solid #d4a017;
+}
+
+.results-table table td:first-child,
+.results-table table th:first-child {
+  white-space: normal;
+  max-width: 110px;
+}
+
+.results-table table td:not(:first-child),
+.results-table table th:not(:first-child) {
+  white-space: nowrap;
+}
+.results-table table tbody tr:nth-child(4) td {
+  border-top: 2px solid #d4a017;
+}
+
+/* ---------- Step pills (SVG diagrams + slide h2 titles) ---------- */
+
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4em;
+  height: 1.4em;
+  border-radius: 4px;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.55em;
+  font-weight: 700;
+  font-style: normal !important;
+  color: white !important;
+  vertical-align: middle;
+  margin-right: 0.2em;
+  padding: 0 0.3em;
+  line-height: 1;
+}
+.step-pill-idx { background: #3a7ec7; }
+.step-pill-ret { background: #2aaa4a; }
+.step-pill-gen { background: #a855c8; }
