@@ -30,7 +30,7 @@ include-in-header:
 
 ## Warum brauchen Puppen Fäden?
 
-![](figures/rag-tutorial/augsburger_puppenkiste.jpg){fig-align="center" width="58%"}
+![](figures/augsburger_puppenkiste.jpg){fig-align="center" width="58%"}
 
 ::: {style="text-align:center; font-size:14px; color:#666; margin-top:0.4em;"}
 Augsburger Puppenkiste · [bayerisch-schwaben.de](https://www.bayerisch-schwaben.de/blog/die-kiste-das-augsburger-puppentheatermuseum)
