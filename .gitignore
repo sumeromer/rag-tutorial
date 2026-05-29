@@ -6,6 +6,7 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .ruff_cache/
+rag_tutorial.egg-info/
 
 # Private speaker version of the slides (kept locally, see slides/build-public.py)
 slides/*.local.qmd

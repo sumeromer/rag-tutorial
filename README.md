@@ -1,7 +1,6 @@
 # EU AI Act RAG — Tutorial
 
 A self-contained Retrieval-Augmented Generation pipeline over **Verordnung (EU) 2024/1689 (KI-Verordnung)**, built with open-source models and FAISS.
-
 ## Pipeline overview
 
 | Step | Module | What it does |
@@ -52,6 +51,7 @@ python run.py ask "Welche KI-Praktiken sind nach Artikel 5 verboten?" --compare
 ```
 
 ### 4. Run the 15-question benchmark
+> **Note:** This is not a rigorous evaluation; these 15 questions serve qualitative illustration and tutorial purposes only. A quantitative assessment of how much retrieval improves answer accuracy and reliability would require a larger, representative benchmark spanning the breadth of the EU AI Act.
 
 ```bash
 python compare.py
