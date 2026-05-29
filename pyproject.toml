@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-tutorial"
+version = "0.1.0"
+description = "A self-contained Retrieval-Augmented Generation pipeline over the EU AI Act (Verordnung (EU) 2024/1689)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Core scientific stack
+    "numpy",
+    "pandas",
+    "tqdm",
+
+    # Web scraping / parsing the EU AI Act HTML
+    "requests",
+    "beautifulsoup4",
+    "lxml",
+
+    # Chunking & tokenization
+    "tiktoken",
+    "transformers>=4.44",
+
+    # Embeddings & vector store
+    "sentence-transformers>=3.0",
+    "faiss-cpu",
+    "langchain>=0.3",
+    "langchain-community>=0.3",
+    "langchain-text-splitters>=0.3",
+    "langchain-huggingface>=1.2.2",
+
+    # Hybrid retrieval
+    "rank-bm25",
+
+    # Reader LLM (HF pipeline)
+    "torch",
+    "accelerate",
+    "bitsandbytes; platform_system != 'Darwin'",  # quantization not on macOS
+
+    # Reranking (optional but recommended)
+    "ragatouille",
+
+    # Notebook + viz
+    "jupyterlab",
+    "ipywidgets",
+    "matplotlib",
+    "rich",
+]
+
+[project.optional-dependencies]
+dev = ["ruff"]
+
+[tool.setuptools]
+# The pipeline is imported as a top-level `src` package (e.g. `from src.chunk import ...`).
+packages = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+# A lean, sensible default: pyflakes (F), pycodestyle errors/warnings (E/W),
+# import sorting (I), pyupgrade (UP), and a few bugbear checks (B).
+select = ["E", "W", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# compare.py holds a table of long German benchmark questions; wrapping those
+# strings mid-sentence would hurt readability, so allow long lines there.
+"compare.py" = ["E501"]

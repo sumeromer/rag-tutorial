@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.ruff_cache/
+
+# Private speaker version of the slides (kept locally, see slides/build-public.py)
+slides/*.local.qmd
+
+# Quarto rendered output
+/.quarto/
+slides/.quarto/
+slides/*.html
+slides/*_files/
+
+# Generated / auto-downloaded data
+faiss_index/
+data/eu_ai_act_de.html
