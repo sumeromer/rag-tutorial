@@ -1,6 +1,11 @@
 # EU AI Act RAG — Tutorial
 
 A self-contained Retrieval-Augmented Generation pipeline over **Verordnung (EU) 2024/1689 (KI-Verordnung)**, built with open-source models and FAISS.
+
+## Slides
+
+View the accompanying tutorial talk (in German): **<https://sumeromer.github.io/rag-tutorial/2026-05-29-RAG-Tutorial.html>**
+
 ## Pipeline overview
 
 | Step | Module | What it does |
