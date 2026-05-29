@@ -1,4 +1,5 @@
 ---
+output-file: index.html
 title: "Aufbau eines Retrieval-Augmented-Generation-Systems"
 subtitle: "_Praktisches Beispiel_ · _EU AI Act Assistant_ <br><br><br><span class='author-name'>Dr. Ömer Sümer</span><br><span class='talk-date'>29. Mai 2026</span><br><span class='github-link'><i class='fa-brands fa-github'></i> <a href='https://github.com/sumeromer/rag-tutorial' style='color: #0089bd;'>github.com/sumeromer/rag-tutorial</a></span>"
 

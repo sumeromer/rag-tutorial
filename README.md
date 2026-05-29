@@ -4,7 +4,7 @@ A self-contained Retrieval-Augmented Generation pipeline over **Verordnung (EU) 
 
 ## Slides
 
-View the accompanying tutorial talk (in German): **<https://sumeromer.github.io/rag-tutorial/2026-05-29-RAG-Tutorial.html>**
+View the accompanying tutorial talk (in German): **<https://sumeromer.github.io/rag-tutorial/>**
 
 ## Pipeline overview
 
